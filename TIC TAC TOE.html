@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe Game</title>
+</head>
+
+<body bgcolor="lightcyan">
+
+    <center>
+
+        <h1>🎮 TIC TAC TOE 🎮</h1>
+
+        <h3>Welcome to the Game!</h3>
+
+        <hr width="50%">
+
+        <h2 id="message">❌ Player X's Turn</h2>
+
+        <br>
+
+        <table border="2" cellpadding="15" cellspacing="5"
+               bgcolor="white">
+
+            <tr>
+                <td><button onclick="play(0)" id="b0">   </button></td>
+                <td><button onclick="play(1)" id="b1">   </button></td>
+                <td><button onclick="play(2)" id="b2">   </button></td>
+            </tr>
+
+            <tr>
+                <td><button onclick="play(3)" id="b3">   </button></td>
+                <td><button onclick="play(4)" id="b4">   </button></td>
+                <td><button onclick="play(5)" id="b5">   </button></td>
+            </tr>
+
+            <tr>
+                <td><button onclick="play(6)" id="b6">   </button></td>
+                <td><button onclick="play(7)" id="b7">   </button></td>
+                <td><button onclick="play(8)" id="b8">   </button></td>
+            </tr>
+
+        </table>
+
+        <br>
+
+        <button onclick="restart()">
+            🔄 RESTART GAME
+        </button>
+
+        <br><br>
+
+        <hr width="50%">
+
+        <h3>📌 Game Rules</h3>
+
+        <p>1. Player X starts the game.</p>
+        <p>2. Player O plays after X.</p>
+        <p>3. Match three symbols horizontally, vertically or diagonally to win.</p>
+        <p>4. If all boxes are filled without a winner, it's a draw.</p>
+
+        <hr width="50%">
+
+        <h4>✨ Have Fun Playing! ✨</h4>
+
+    </center>
+
+    <script>
+
+        let board = ["", "", "", "", "", "", "", "", ""];
+
+        let player = "X";
+
+        let gameOver = false;
+
+        function play(index) {
+
+            if (board[index] != "" || gameOver == true) {
+                return;
+            }
+
+            board[index] = player;
+
+            document.getElementById("b" + index).innerHTML = player;
+
+            if (checkWinner()) {
+
+                document.getElementById("message").innerHTML =
+                    "🎉 Player " + player + " Wins!";
+
+                gameOver = true;
+                return;
+            }
+
+            if (!board.includes("")) {
+
+                document.getElementById("message").innerHTML =
+                    "🤝 It's a Draw!";
+
+                gameOver = true;
+                return;
+            }
+
+            if (player == "X") {
+                player = "O";
+            }
+            else {
+                player = "X";
+            }
+
+            document.getElementById("message").innerHTML =
+                "Player " + player + "'s Turn";
+        }
+
+        function checkWinner() {
+
+            let win = [
+                [0,1,2],
+                [3,4,5],
+                [6,7,8],
+                [0,3,6],
+                [1,4,7],
+                [2,5,8],
+                [0,4,8],
+                [2,4,6]
+            ];
+
+            for (let i = 0; i < win.length; i++) {
+
+                let a = win[i][0];
+                let b = win[i][1];
+                let c = win[i][2];
+
+                if (board[a] != "" &&
+                    board[a] == board[b] &&
+                    board[b] == board[c]) {
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        function restart() {
+
+            board = ["", "", "", "", "", "", "", "", ""];
+
+            player = "X";
+
+            gameOver = false;
+
+            for (let i = 0; i < 9; i++) {
+                document.getElementById("b" + i).innerHTML = "   ";
+            }
+
+            document.getElementById("message").innerHTML =
+                "❌ Player X's Turn";
+        }
+
+    </script>
+
+</body>
+</html>
